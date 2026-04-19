@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Join - Zee Info Tamizh</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<style>
+body { font-family:Arial; background:#0f172a; color:white; text-align:center; padding:50px; }
+input { padding:10px; margin:10px; width:250px; }
+button { padding:10px 20px; }
+</style>
+</head>
+
+<body>
+
+<h1>Join Zee Info Tamizh ⚡</h1>
+
+<input type="email" id="email" placeholder="Email" oninput="checkAdminEmail()"><br>
+<input type="password" id="password" placeholder="Create Password"><br>
+
+<button onclick="signup()">Sign Up</button>
+
+<p id="status"></p>
+
+<script>
+const supabase = window.supabase.createClient(
+  "https://gcedmvdulfyiazlqcobp.supabase.co",
+  "YOUR_ANON_KEY"
+);
+
+const ADMIN_EMAIL = "zahracadir2005@gmail.com";
+
+// ADMIN REDIRECT
+function checkAdminEmail() {
+  if (email.value.trim() === ADMIN_EMAIL) {
+    window.location.href = "home.html?admin=true";
+  }
+}
+
+// SIGNUP
+async function signup() {
+  const { error } = await supabase.auth.signUp({
+    email: email.value,
+    password: password.value
+  });
+
+  if (error) {
+    status.innerText = "❌ " + error.message;
+    return;
+  }
+
+  alert("✅ Successfully Signed Up!");
+
+  // 👉 REDIRECT TO HOME PAGE
+  window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>
